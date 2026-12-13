@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Atia Silviana! 🍊🌱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font ramah dan estetis dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti untuk efek perayaan meriah -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* Palet Warna Tema Capybara: Cream, Soft Brown, Matcha, Sage */
+        :root {
+            --bg-cream: #F9F5EB;
+            --card-cream: #FFFDF9;
+            --soft-brown: #8D6E63;
+            --dark-brown: #5D4037;
+            --capy-fur: #B08968;
+            --capy-snout: #7F5539;
+            --matcha: #A3B18A;
+            --sage: #CCD5AE;
+            --sage-dark: #588157;
+            --orange-yuzu: #F77F00;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(#CCD5AE 1.5px, transparent 1.5px), radial-gradient(#E6CCB2 1.5px, #F9F5EB 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--dark-brown);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* --- ANIMASI AMPLOP PEMBUKA --- */
+        #envelope-screen {
+            transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        
+        /* Efek amplop terbuka naik ke atas */
+        #envelope-screen.open-up {
+            transform: translateY(-105vh);
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .envelope-box:hover .envelope-flap {
+            transform: rotateX(25deg);
+        }
+
+        .envelope-opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* --- ANIMASI CAPYBARA --- */
+        /* Mata berkedip natural */
+        @keyframes capyBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .capy-eye {
+            transform-origin: center;
+            animation: capyBlink 4s infinite ease-in-out;
+        }
+
+        /* Telinga goyang pelan */
+        @keyframes earWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        .capy-ear-left { transform-origin: bottom right; animation: earWiggle 3.5s infinite ease-in-out; }
+        .capy-ear-right { transform-origin: bottom left; animation: earWiggle 3.5s infinite ease-in-out 0.5s; }
+
+        /* Daun/Jeruk goyang gemas */
+        @keyframes sproutSway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .capy-topper {
+            transform-origin: bottom center;
+            animation: sproutSway 2.8s infinite ease-in-out;
+        }
+
+        /* Melayang lembut */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s infinite ease-in-out;
+        }
+
+        /* --- KURSOR EFEK KETIK --- */
+        .typing-cursor::after {
+            content: '|';
+            display: inline-block;
+            color: var(--sage-dark);
+            font-weight: bold;
+            margin-left: 2px;
+            animation: blinkCursor 0.75s infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* --- API LILIN & ASAP --- */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+            50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.04, 0.96) rotate(3deg); opacity: 0.9; }
+        }
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flameFlicker 0.6s infinite alternate ease-in-out;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-35px) scale(1.6); }
+        }
+        .candle-smoke {
+            opacity: 0;
+        }
+        .candle-smoke.active {
+            animation: smokeRise 1.8s ease-out forwards;
+        }
+
+        /* Custom Scrollbar lembut */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F9F5EB; }
+        ::-webkit-scrollbar-thumb { background: #CCD5AE; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#CCD5AE] selection:text-[#5D4037]">
+
+    <!-- ===================================================================== -->
+    <!-- 1. LAYAR PEMBUKA (AMPLOP INTERAKTIF YANG TERBUKA KE ATAS)             -->
+    <!-- ===================================================================== -->
+    <div id="envelope-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#EFE8D8] px-4">
+        <!-- Dekorasi sudut matcha -->
+        <div class="absolute top-6 left-6 text-3xl opacity-60 animate-float">🌱</div>
+        <div class="absolute top-10 right-8 text-3xl opacity-60 animate-float" style="animation-delay: 1s;">🍊</div>
+        <div class="absolute bottom-10 left-10 text-3xl opacity-60 animate-float" style="animation-delay: 0.5s;">🍃</div>
+
+        <p class="text-sm sm:text-base font-semibold tracking-widest uppercase text-[#588157] mb-6 bg-[#FFFDF9] px-4 py-1.5 rounded-full shadow-sm border border-[#CCD5AE]">
+            Special Delivery for Atia Silviana ✨
+        </p>
+
+        <!-- Wadah Amplop -->
+        <div id="envelope-trigger" onclick="openEnvelope()" class="envelope-box relative w-full max-w-sm sm:max-w-md aspect-[4/3] bg-[#E6CCB2] rounded-2xl shadow-2xl border-4 border-[#DDB892] cursor-pointer flex flex-col items-center justify-center overflow-hidden group transition-transform duration-300 hover:scale-[1.02] active:scale-95">
+            
+            <!-- Garis lipatan amplop bagian bawah & samping -->
+            <div class="absolute inset-0 bg-[#DDB892] opacity-40" style="clip-path: polygon(0 100%, 50% 48%, 100% 100%);"></div>
+            <div class="absolute inset-0 bg-[#D4A373] opacity-25" style="clip-path: polygon(0 0, 45% 50%, 0 100%);"></div>
+            <div class="absolute inset-0 bg-[#D4A373] opacity-25" style="clip-path: polygon(100% 0, 55% 50%, 100% 100%);"></div>
+
+            <!-- Tutup Amplop Atas -->
+            <div class="envelope-flap absolute top-0 left-0 w-full h-full bg-[#D5B895] shadow-md z-10"></div>
+
+            <!-- Capybara Mengintip di Tengah Amplop + Segel "Open Here" -->
+            <div class="relative z-20 flex flex-col items-center mt-6">
+                <!-- Ilustrasi Mini Capybara Jeruk -->
+                <svg class="w-24 h-20 -mb-3 drop-shadow-sm" viewBox="0 0 120 100">
+                    <!-- Telinga -->
+                    <ellipse cx="32" cy="36" rx="8" ry="10" fill="#7F5539" class="capy-ear-left"/>
+                    <ellipse cx="88" cy="36" rx="8" ry="10" fill="#7F5539" class="capy-ear-right"/>
+                    <!-- Kepala -->
+                    <rect x="24" y="30" width="72" height="58" rx="28" fill="#B08968"/>
+                    <!-- Jeruk di atas kepala -->
+                    <g class="capy-topper">
+                        <circle cx="60" cy="22" r="11" fill="#F77F00"/>
+                        <path d="M60 11 Q66 5 72 10 Q66 15 60 11" fill="#588157"/>
+                    </g>
+                    <!-- Mata Berkedip -->
+                    <ellipse cx="43" cy="52" rx="3.5" ry="4" fill="#3E2723" class="capy-eye"/>
+                    <ellipse cx="77" cy="52" rx="3.5" ry="4" fill="#3E2723" class="capy-eye"/>
+                    <!-- Pipi merona -->
+                    <ellipse cx="36" cy="60" rx="5" ry="3" fill="#E5989B" opacity="0.6"/>
+                    <ellipse cx="84" cy="60" rx="5" ry="3" fill="#E5989B" opacity="0.6"/>
+                    <!-- Moncong khas capybara -->
+                    <rect x="46" y="54" width="28" height="22" rx="11" fill="#7F5539"/>
+                    <circle cx="54" cy="61" r="2" fill="#3E2723"/>
+                    <circle cx="66" cy="61" r="2" fill="#3E2723"/>
+                    <path d="M60 64 L60 69 M55 71 Q60 74 65 71" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Tombol / Segel "Open Here" -->
+                <div class="bg-[#588157] group-hover:bg-[#3A5A40] text-[#FFFDF9] font-fredoka font-semibold text-lg sm:text-xl px-7 py-2.5 rounded-full shadow-lg border-2 border-[#FFFDF9] flex items-center gap-2 transition-all">
+                    <span>Open Here</span>
+                    <span class="text-base">💌</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="mt-5 text-xs sm:text-sm text-[#8D6E63] animate-pulse">
+            Klik amplopnya untuk membuka surat ✨
+        </p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HALAMAN UTAMA KARTU UCAPAN (TEKS ANIMASI KETIK + CAPYBARA)         -->
+    <!-- ===================================================================== -->
+    <main id="card-screen" class="flex-grow flex items-center justify-center p-4 sm:p-8 pb-32 opacity-0 transition-opacity duration-700">
+        <div class="relative w-full max-w-2xl bg-[#FFFDF9] rounded-3xl shadow-xl border-4 border-[#CCD5AE] p-6 sm:p-10 mt-6">
+            
+            <!-- Badge Atas -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#E6CCB2] pb-4 mb-6">
+                <span class="inline-flex items-center gap-1.5 bg-[#CCD5AE]/50 text-[#3A5A40] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
+                    <span>🌿</span> Chapter 19: Last Teen Era
+                </span>
+                <span class="text-xs sm:text-sm font-semibold text-[#8D6E63]">
+                    For: <strong class="text-[#5D4037]">Atia Silviana</strong> 🎂
+                </span>
+            </div>
+
+            <!-- Barisan Capybara Lucu di Atas Kartu (Capybara Tunas Daun 🌱 & Capybara Jeruk 🍊) -->
+            <div class="flex justify-center items-end gap-4 sm:gap-8 mb-6">
+                <!-- Capybara 1: Tunas 2 Kelopak Daun & Batang 🌱 -->
+                <div class="flex flex-col items-center animate-float">
+                    <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 115">
+                        <!-- Batang dan 2 Kelopak Daun 🌱 -->
+                        <g class="capy-topper">
+                            <path d="M60 36 Q60 22 60 16" stroke="#588157" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <path d="M60 20 Q44 10 42 22 Q52 27 60 20" fill="#84A98C" stroke="#588157" stroke-width="1.5"/>
+                            <path d="M60 18 Q76 8 78 20 Q68 25 60 18" fill="#A3B18A" stroke="#588157" stroke-width="1.5"/>
+                        </g>
+                        <!-- Telinga -->
+                        <ellipse cx="32" cy="44" rx="8" ry="10" fill="#7F5539" class="capy-ear-left"/>
+                        <ellipse cx="88" cy="44" rx="8" ry="10" fill="#7F5539" class="capy-ear-right"/>
+                        <!-- Badan & Kepala -->
+                        <rect x="24" y="36" width="72" height="68" rx="32" fill="#B08968"/>
+                        <!-- Mata Berkedip -->
+                        <ellipse cx="43" cy="58" rx="3.5" ry="4.5" fill="#3E2723" class="capy-eye"/>
+                        <ellipse cx="77" cy="58" rx="3.5" ry="4.5" fill="#3E2723" class="capy-eye"/>
+                        <!-- Pipi -->
+                        <ellipse cx="35" cy="66" rx="5" ry="3" fill="#E5989B" opacity="0.65"/>
+                        <ellipse cx="85" cy="66" rx="5" ry="3" fill="#E5989B" opacity="0.65"/>
+                        <!-- Moncong -->
+                        <rect x="46" y="60" width="28" height="22" rx="11" fill="#7F5539"/>
+                        <circle cx="54" cy="67" r="2" fill="#3E2723"/>
+                        <circle cx="66" cy="67" r="2" fill="#3E2723"/>
+                        <path d="M60 70 L60 75 M55 77 Q60 80 65 77" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Tangan mungil -->
+                        <ellipse cx="42" cy="94" rx="7" ry="5" fill="#9C6644"/>
+                        <ellipse cx="78" cy="94" rx="7" ry="5" fill="#9C6644"/>
+                    </svg>
+                </div>
+
+                <!-- Capybara 2: Jeruk Yuzu di Kepala 🍊 -->
+                <div class="flex flex-col items-center animate-float" style="animation-delay: 0.7s;">
+                    <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 115">
+                        <!-- Jeruk di atas kepala -->
+                        <g class="capy-topper">
+                            <circle cx="60" cy="24" r="12" fill="#F77F00"/>
+                            <circle cx="56" cy="20" r="2" fill="#FCBF49" opacity="0.8"/>
+                            <path d="M60 12 Q68 5 74 11 Q67 16 60 12" fill="#588157"/>
+                        </g>
+                        <!-- Telinga -->
+                        <ellipse cx="32" cy="44" rx="8" ry="10" fill="#7F5539" class="capy-ear-left"/>
+                        <ellipse cx="88" cy="44" rx="8" ry="10" fill="#7F5539" class="capy-ear-right"/>
+                        <!-- Badan & Kepala -->
+                        <rect x="24" y="36" width="72" height="68" rx="32" fill="#C39E7C"/>
+                        <!-- Mata Berkedip -->
+                        <ellipse cx="43" cy="58" rx="3.5" ry="4.5" fill="#3E2723" class="capy-eye"/>
+                        <ellipse cx="77" cy="58" rx="3.5" ry="4.5" fill="#3E2723" class="capy-eye"/>
+                        <!-- Pipi -->
+                        <ellipse cx="35" cy="66" rx="5" ry="3" fill="#E5989B" opacity="0.65"/>
+                        <ellipse cx="85" cy="66" rx="5" ry="3" fill="#E5989B" opacity="0.65"/>
+                        <!-- Moncong -->
+                        <rect x="46" y="60" width="28" height="22" rx="11" fill="#8D6E63"/>
+                        <circle cx="54" cy="67" r="2" fill="#3E2723"/>
+                        <circle cx="66" cy="67" r="2" fill="#3E2723"/>
+                        <path d="M60 70 L60 75 M55 77 Q60 80 65 77" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Syal Matcha -->
+                        <path d="M30 88 Q60 98 90 88" stroke="#A3B18A" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Judul Kartu -->
+            <h1 class="font-fredoka text-2xl sm:text-3xl font-bold text-center text-[#5D4037] mb-4">
+                Happy Birthday, Atia Silviana! 🎉
+            </h1>
+
+            <!-- KOTAK MUSIK HAPPY BIRTHDAY (CAPYBARA MUSIC BOX) -->
+            <div class="mb-5 flex items-center justify-between gap-3 bg-gradient-to-r from-[#EFE8D8] to-[#E6CCB2]/60 border-2 border-[#DDB892] rounded-2xl px-4 py-3 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <!-- Ikon Kotak Musik Berputar -->
+                    <div id="music-disc" class="w-11 h-11 rounded-full bg-[#588157] border-2 border-[#FFFDF9] flex items-center justify-center text-xl shadow-md transition-transform">
+                        🎵
+                    </div>
+                    <div>
+                        <p class="font-fredoka font-bold text-sm sm:text-base text-[#5D4037] leading-tight">
+                            Capybara Music Box 🤎
+                        </p>
+                        <p id="music-status" class="text-xs text-[#8D6E63] font-medium">
+                            Happy Birthday Melody (Klik Play)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Play / Pause Kotak Musik -->
+                <button id="music-toggle-btn" onclick="toggleMusicBox()" class="bg-[#588157] hover:bg-[#3A5A40] text-[#FFFDF9] font-fredoka font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-md border border-[#FFFDF9] flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer">
+                    <span id="music-btn-icon">▶</span>
+                    <span id="music-btn-text">Putar</span>
+                </button>
+            </div>
+
+            <!-- Area Teks Ucapan dengan Efek Ketik -->
+            <div class="bg-[#F9F5EB] rounded-2xl p-5 sm:p-7 border border-[#E6CCB2] min-h-[210px] sm:min-h-[190px] shadow-inner">
+                <p id="typewriter-text" class="text-base sm:text-lg leading-relaxed text-[#5D4037] font-medium typing-cursor whitespace-pre-line"></p>
+            </div>
+
+            <!-- Footer kecil dalam kartu -->
+            <div class="mt-6 flex items-center justify-between text-xs sm:text-sm text-[#8D6E63]">
+                <span>Warm hugs from Capy 🍃🤎</span>
+                <button onclick="replayTyping()" class="text-[#588157] hover:underline font-semibold cursor-pointer">
+                    ↺ Ulangi ketikan
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. TOMBOL INTERAKTIF POJOK KANAN BAWAH ("RAYAKAN" DIPEGANG CAPYBARA)  -->
+    <!-- ===================================================================== -->
+    <div id="celebrate-btn-wrapper" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 opacity-0 pointer-events-none transition-all duration-700 transform translate-y-4">
+        <button onclick="startCelebration()" class="group relative flex flex-col items-center cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-105 active:scale-95">
+            
+            <!-- Capybara Imut Mengintip & Memegang Papan Tombol -->
+            <svg class="w-24 h-16 -mb-3 z-10 pointer-events-none" viewBox="0 0 120 75">
+                <!-- Daun kecil di kepala -->
+                <g class="capy-topper">
+                    <path d="M60 22 Q60 12 60 8" stroke="#588157" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M60 11 Q48 4 46 13 Q54 16 60 11" fill="#84A98C"/>
+                    <path d="M60 10 Q72 3 74 12 Q66 15 60 10" fill="#A3B18A"/>
+                </g>
+                <!-- Telinga -->
+                <ellipse cx="36" cy="28" rx="7" ry="9" fill="#7F5539" class="capy-ear-left"/>
+                <ellipse cx="84" cy="28" rx="7" ry="9" fill="#7F5539" class="capy-ear-right"/>
+                <!-- Kepala -->
+                <rect x="28" y="22" width="64" height="48" rx="24" fill="#B08968"/>
+                <!-- Mata berkedip -->
+                <ellipse cx="45" cy="40" rx="3" ry="3.8" fill="#3E2723" class="capy-eye"/>
+                <ellipse cx="75" cy="40" rx="3" ry="3.8" fill="#3E2723" class="capy-eye"/>
+                <!-- Pipi -->
+                <ellipse cx="38" cy="47" rx="4.5" ry="2.5" fill="#E5989B" opacity="0.7"/>
+                <ellipse cx="82" cy="47" rx="4.5" ry="2.5" fill="#E5989B" opacity="0.7"/>
+                <!-- Moncong -->
+                <rect x="48" y="42" width="24" height="18" rx="9" fill="#7F5539"/>
+                <circle cx="55" cy="48" r="1.8" fill="#3E2723"/>
+                <circle cx="65" cy="48" r="1.8" fill="#3E2723"/>
+                <path d="M60 50 L60 54 M56 56 Q60 58 64 56" stroke="#3E2723" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Tombol "Rayakan" dengan Tangan Capybara di Sampingnya -->
+            <div class="relative bg-gradient-to-r from-[#588157] to-[#6B9080] group-hover:from-[#3A5A40] group-hover:to-[#588157] text-[#FFFDF9] font-fredoka font-bold text-base sm:text-lg px-7 py-3 rounded-2xl shadow-xl border-2 border-[#FFFDF9] flex items-center gap-2">
+                <!-- Tangan Kiri Capybara memegang tombol -->
+                <span class="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-6 bg-[#9C6644] rounded-full border-2 border-[#7F5539]"></span>
+                
+                <span>Mari Rayakan🎉</span>
+                
+                <!-- Tangan Kanan Capybara memegang tombol -->
+                <span class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-6 bg-[#9C6644] rounded-full border-2 border-[#7F5539]"></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. LAMAN RAYAKAN (CAPYBARA PEGANG KUE, LILIN, & HITUNG MUNDUR 3..2..1) -->
+    <!-- ===================================================================== -->
+    <div id="celebrate-modal" class="fixed inset-0 z-40 hidden flex-col items-center justify-center bg-[#F9F5EB]/95 backdrop-blur-md p-4 transition-opacity duration-500">
+        
+        <div class="max-w-lg w-full bg-[#FFFDF9] rounded-3xl shadow-2xl border-4 border-[#A3B18A] p-6 sm:p-8 text-center relative overflow-hidden">
+            
+            <!-- Judul & Status Hitung Mundur -->
+            <span class="inline-block bg-[#CCD5AE]/60 text-[#3A5A40] text-xs font-bold px-3 py-1 rounded-full mb-2">
+                Make a Wish, Atia! ✨
+            </span>
+            <h2 id="wish-title" class="font-fredoka text-2xl sm:text-3xl font-bold text-[#5D4037] mb-1">
+                Siap-siap Tiup Lilinnya! 🕯️
+            </h2>
+            <p id="countdown-display" class="font-fredoka text-3xl sm:text-4xl font-extrabold text-[#F77F00] h-11 flex items-center justify-center my-2">
+                3...
+            </p>
+
+            <!-- Ilustrasi Besar: Capybara Memegang Kue Ulang Tahun & Lilin -->
+            <div class="flex justify-center my-2">
+                <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-md" viewBox="0 0 240 240">
+                    <!-- === CAPYBARA === -->
+                    <!-- Daun & Jeruk di atas kepala Capybara -->
+                    <g class="capy-topper">
+                        <circle cx="105" cy="34" r="13" fill="#F77F00"/>
+                        <path d="M105 21 Q113 13 120 19 Q112 25 105 21" fill="#588157"/>
+                        <path d="M132 38 Q134 25 142 22" stroke="#588157" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M142 22 Q152 16 154 25 Q146 28 142 22" fill="#84A98C"/>
+                    </g>
+
+                    <!-- Telinga Capybara -->
+                    <ellipse cx="78" cy="54" rx="11" ry="14" fill="#7F5539" class="capy-ear-left"/>
+                    <ellipse cx="162" cy="54" rx="11" ry="14" fill="#7F5539" class="capy-ear-right"/>
+
+                    <!-- Badan & Kepala Capybara -->
+                    <rect x="65" y="42" width="110" height="145" rx="52" fill="#B08968"/>
+                    
+                    <!-- Mata Berkedip -->
+                    <ellipse cx="96" cy="75" rx="4.5" ry="5.5" fill="#3E2723" class="capy-eye"/>
+                    <ellipse cx="144" cy="75" rx="4.5" ry="5.5" fill="#3E2723" class="capy-eye"/>
+                    
+                    <!-- Pipi Merona -->
+                    <ellipse cx="84" cy="86" rx="7" ry="4" fill="#E5989B" opacity="0.65"/>
+                    <ellipse cx="156" cy="86" rx="7" ry="4" fill="#E5989B" opacity="0.65"/>
+
+                    <!-- Moncong -->
+                    <rect x="102" y="78" width="36" height="28" rx="14" fill="#7F5539"/>
+                    <circle cx="113" cy="87" r="2.5" fill="#3E2723"/>
+                    <circle cx="127" cy="87" r="2.5" fill="#3E2723"/>
+                    <path d="M120 91 L120 97 M114 100 Q120 104 126 100" stroke="#3E2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                    <!-- === KUE ULANG TAHUN === -->
+                    <!-- Piring Kue -->
+                    <ellipse cx="120" cy="202" rx="68" ry="12" fill="#E6CCB2" stroke="#DDB892" stroke-width="2"/>
+                    
+                    <!-- Badan Kue Lapis Matcha & Cream -->
+                    <rect x="74" y="156" width="92" height="44" rx="10" fill="#FFFDF9" stroke="#DDB892" stroke-width="2"/>
+                    <!-- Lapisan Krim Matcha Meleleh di Atas Kue -->
+                    <path d="M74 166 Q74 156 84 156 L156 156 Q166 156 166 166 L166 174 Q158 182 150 173 Q142 184 134 173 Q120 185 108 173 Q96 183 88 173 Q80 180 74 173 Z" fill="#A3B18A"/>
+                    
+                    <!-- Hiasan Buah Jeruk Kecil & Daun di atas kue -->
+                    <circle cx="92" cy="154" r="5" fill="#F77F00"/>
+                    <circle cx="148" cy="154" r="5" fill="#F77F00"/>
+
+                    <!-- === LILIN & API === -->
+                    <!-- Batang Lilin -->
+                    <rect x="115" y="124" width="10" height="32" rx="3" fill="#F4A261" stroke="#E76F51" stroke-width="1.5"/>
+                    <path d="M115 132 L125 136 M115 142 L125 146" stroke="#FFFDF9" stroke-width="2"/>
+                    <!-- Sumbu -->
+                    <line x1="120" y1="124" x2="120" y2="118" stroke="#3E2723" stroke-width="2"/>
+
+                    <!-- Api Lilin (Bisa padam saat hitungan selesai) -->
+                    <g id="candle-flame" class="candle-flame">
+                        <path d="M120 94 Q130 108 120 118 Q110 108 120 94 Z" fill="#F77F00"/>
+                        <path d="M120 101 Q125 110 120 116 Q115 110 120 101 Z" fill="#FCBF49"/>
+                    </g>
+
+                    <!-- Asap setelah lilin mati -->
+                    <g id="candle-smoke" class="candle-smoke">
+                        <path d="M120 115 Q114 105 122 95 Q128 85 118 75" stroke="#A8A29E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Tangan Capybara Memegang Kue -->
+                    <ellipse cx="68" cy="176" rx="13" ry="10" fill="#9C6644" stroke="#7F5539" stroke-width="2"/>
+                    <ellipse cx="172" cy="176" rx="13" ry="10" fill="#9C6644" stroke="#7F5539" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- Tombol Tiup Ulang (Muncul setelah lilin mati jika ingin mengulang) -->
+            <button id="relight-btn" onclick="runCandleCountdown()" class="hidden mx-auto mt-1 text-xs sm:text-sm font-bold text-[#588157] bg-[#CCD5AE]/50 hover:bg-[#CCD5AE] px-4 py-1.5 rounded-full transition-colors cursor-pointer">
+                🕯️ Nyalakan & Tiup Lilin Lagi
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 5. TOMBOL "SELESAI RAYAKAN" POJOK KANAN BAWAH DIPEGANG CAPYBARA    -->
+        <!-- ================================================================= -->
+        <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+            <button onclick="finishCelebration()" class="group relative flex flex-col items-center cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-105 active:scale-95">
+                
+                <!-- Capybara Imut Memegang Tombol Selesai -->
+                <svg class="w-24 h-16 -mb-3 z-10 pointer-events-none" viewBox="0 0 120 75">
+                    <!-- Jeruk kecil di kepala -->
+                    <g class="capy-topper">
+                        <circle cx="60" cy="14" r="8" fill="#F77F00"/>
+                        <path d="M60 6 Q65 2 69 6 Q65 9 60 6" fill="#588157"/>
+                    </g>
+                    <!-- Telinga -->
+                    <ellipse cx="36" cy="28" rx="7" ry="9" fill="#7F5539" class="capy-ear-left"/>
+                    <ellipse cx="84" cy="28" rx="7" ry="9" fill="#7F5539" class="capy-ear-right"/>
+                    <!-- Kepala -->
+                    <rect x="28" y="22" width="64" height="48" rx="24" fill="#C39E7C"/>
+                    <!-- Mata berkedip -->
+                    <ellipse cx="45" cy="40" rx="3" ry="3.8" fill="#3E2723" class="capy-eye"/>
+                    <ellipse cx="75" cy="40" rx="3" ry="3.8" fill="#3E2723" class="capy-eye"/>
+                    <!-- Pipi -->
+                    <ellipse cx="38" cy="47" rx="4.5" ry="2.5" fill="#E5989B" opacity="0.7"/>
+                    <ellipse cx="82" cy="47" rx="4.5" ry="2.5" fill="#E5989B" opacity="0.7"/>
+                    <!-- Moncong -->
+                    <rect x="48" y="42" width="24" height="18" rx="9" fill="#8D6E63"/>
+                    <circle cx="55" cy="48" r="1.8" fill="#3E2723"/>
+                    <circle cx="65" cy="48" r="1.8" fill="#3E2723"/>
+                    <path d="M60 50 L60 54 M56 56 Q60 58 64 56" stroke="#3E2723" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Tombol "Selesai Rayakan" -->
+                <div class="relative bg-gradient-to-r from-[#8D6E63] to-[#6D4C41] group-hover:from-[#5D4037] group-hover:to-[#4E342E] text-[#FFFDF9] font-fredoka font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-xl border-2 border-[#FFFDF9] flex items-center gap-2">
+                    <!-- Tangan Kiri Capybara -->
+                    <span class="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-6 bg-[#B08968] rounded-full border-2 border-[#7F5539]"></span>
+                    
+                    <span>✨ Selesai Rayakan</span>
+                    
+                    <!-- Tangan Kanan Capybara -->
+                    <span class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-6 bg-[#B08968] rounded-full border-2 border-[#7F5539]"></span>
+                </div>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. LOGIKA JAVASCRIPT (AMPLOP, KETIKAN, MUSIK LEMBUT, CONFETTI, LILIN)  -->
+    <!-- ===================================================================== -->
+    <script>
+        // Pesan ucapan ulang tahun dalam Bahasa Inggris sesuai permintaan
+        const birthdayMessage = "Happy Birthday, Atia Silviana! 🎂✨\n\nWelcome to your last teen! May you be blessed with a long life, always stay healthy, achieve all of your dreams, and have every step made easy on your journey toward success.\n\nI truly hope you are always surrounded by kind-hearted people who love and support you endlessly. Enjoy your special day! 🍊🌱";
+
+        let typingTimer = null;
+        let countdownInterval = null;
+
+        // --- VARIABEL KOTAK MUSIK (WEB AUDIO API) ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimeout = null;
+        let noteStep = 0;
+
+        // Melodi "Happy Birthday to You" (tempo lebih santai & menenangkan)
+        const happyBirthdayMelody = [
+            { freq: 261.63, dur: 0.45 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 0.7 },
+            { freq: 261.63, dur: 0.7 },  { freq: 349.23, dur: 0.7 },  { freq: 329.63, dur: 1.2 },
+            { freq: 261.63, dur: 0.45 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 0.7 },
+            { freq: 261.63, dur: 0.7 },  { freq: 392.00, dur: 0.7 },  { freq: 349.23, dur: 1.2 },
+            { freq: 261.63, dur: 0.45 }, { freq: 261.63, dur: 0.25 }, { freq: 523.25, dur: 0.7 },
+            { freq: 440.00, dur: 0.7 },  { freq: 349.23, dur: 0.7 },  { freq: 329.63, dur: 0.7 },
+            { freq: 293.66, dur: 1.2 },  { freq: 466.16, dur: 0.45 }, { freq: 466.16, dur: 0.25 },
+            { freq: 440.00, dur: 0.7 },  { freq: 349.23, dur: 0.7 },  { freq: 392.00, dur: 0.7 },
+            { freq: 349.23, dur: 1.4 }
+        ];
+
+        /**
+         * Memainkan satu nada sangat lembut & hangat ala kotak musik kayu (Music Box chime)
+         */
+        function playMusicBoxNote(freq, duration) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            
+            // Filter low-pass agar frekuensi tinggi terasa hangat dan tidak menusuk telinga
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(950, now);
+
+            // Nada utama (lembut & hangat)
+            const oscMain = audioCtx.createOscillator();
+            const gainMain = audioCtx.createGain();
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(freq, now);
+
+            // Nada harmonik oktaf atas yang sangat tipis seperti denting kotak musik
+            const oscHarmonic = audioCtx.createOscillator();
+            const gainHarmonic = audioCtx.createGain();
+            oscHarmonic.type = 'sine';
+            oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+            // Attack perlahan (soft fade-in) & release panjang agar mengalir halus
+            gainMain.gain.setValueAtTime(0.0001, now);
+            gainMain.gain.linearRampToValueAtTime(0.09, now + 0.08);
+            gainMain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.9);
+
+            gainHarmonic.gain.setValueAtTime(0.0001, now);
+            gainHarmonic.gain.linearRampToValueAtTime(0.015, now + 0.05);
+            gainHarmonic.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.5);
+
+            oscMain.connect(gainMain);
+            oscHarmonic.connect(gainHarmonic);
+            gainMain.connect(filter);
+            gainHarmonic.connect(filter);
+            filter.connect(audioCtx.destination);
+
+            oscMain.start(now);
+            oscHarmonic.start(now);
+            oscMain.stop(now + duration + 1.0);
+            oscHarmonic.stop(now + duration + 0.6);
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+
+            const current = happyBirthdayMelody[noteStep];
+            playMusicBoxNote(current.freq, current.dur);
+
+            noteStep = (noteStep + 1) % happyBirthdayMelody.length;
+            const pauseBetweenLoops = noteStep === 0 ? 1300 : current.dur * 1000;
+
+            musicTimeout = setTimeout(scheduleNextNote, pauseBetweenLoops);
+        }
+
+        function startMusicBox() {
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            document.getElementById('music-disc').classList.add('animate-spin');
+            document.getElementById('music-status').textContent = 'Playing: Happy Birthday ♪';
+            document.getElementById('music-btn-icon').textContent = '⏸';
+            document.getElementById('music-btn-text').textContent = 'Jeda';
+            scheduleNextNote();
+        }
+
+        function stopMusicBox() {
+            isMusicPlaying = false;
+            if (musicTimeout) clearTimeout(musicTimeout);
+            document.getElementById('music-disc').classList.remove('animate-spin');
+            document.getElementById('music-status').textContent = 'Paused • Happy Birthday Melody';
+            document.getElementById('music-btn-icon').textContent = '▶';
+            document.getElementById('music-btn-text').textContent = 'Putar';
+        }
+
+        function toggleMusicBox() {
+            if (isMusicPlaying) {
+                stopMusicBox();
+            } else {
+                startMusicBox();
+            }
+        }
+
+        /**
+         * 1. Fungsi membuka amplop (animasi naik ke atas) & memulai ketikan
+         */
+        function openEnvelope() {
+            const envelopeTrigger = document.getElementById('envelope-trigger');
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const cardScreen = document.getElementById('card-screen');
+            const celebrateBtnWrapper = document.getElementById('celebrate-btn-wrapper');
+
+            // Buka lipatan atas amplop terlebih dahulu
+            envelopeTrigger.classList.add('envelope-opened');
+
+            // Otomatis mulai mengalunkan kotak musik saat amplop dibuka
+            startMusicBox();
+
+            // Setelah 350ms, geser amplop ke atas
+            setTimeout(() => {
+                envelopeScreen.classList.add('open-up');
+                cardScreen.classList.remove('opacity-0');
+                
+                // Munculkan tombol Capybara "Rayakan" di pojok kanan bawah
+                celebrateBtnWrapper.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                
+                // Mulai animasi teks mengetik setelah amplop naik
+                setTimeout(() => {
+                    startTypewriter();
+                }, 500);
+            }, 350);
+        }
+
+        /**
+         * 2. Fungsi animasi mengetik teks ucapan
+         */
+        function startTypewriter() {
+            const textElement = document.getElementById('typewriter-text');
+            textElement.textContent = '';
+            textElement.classList.add('typing-cursor');
+            
+            if (typingTimer) clearTimeout(typingTimer);
+            
+            let index = 0;
+            function typeNextChar() {
+                if (index < birthdayMessage.length) {
+                    textElement.textContent += birthdayMessage.charAt(index);
+                    index++;
+                    // Kecepatan ketik natural
+                    const delay = birthdayMessage.charAt(index - 1) === '.' || birthdayMessage.charAt(index - 1) === '!' ? 180 : 32;
+                    typingTimer = setTimeout(typeNextChar, delay);
+                } else {
+                    // Hilangkan kursor berkedip setelah selesai mengetik
+                    setTimeout(() => {
+                        textElement.classList.remove('typing-cursor');
+                    }, 1500);
+                }
+            }
+            typeNextChar();
+        }
+
+        function replayTyping() {
+            startTypewriter();
+        }
+
+        /**
+         * 3. Fungsi menembakkan confetti bertema capybara (Matcha, Sage, Orange, Cream, Soft Brown)
+         */
+        function launchCapyConfetti() {
+            const colors = ['#A3B18A', '#588157', '#F77F00', '#DDB892', '#FCBF49', '#8D6E63'];
+            
+            confetti({
+                particleCount: 90,
+                spread: 80,
+                origin: { y: 0.65 },
+                colors: colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 60,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0, y: 0.7 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 60,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1, y: 0.7 },
+                    colors: colors
+                });
+            }, 250);
+        }
+
+        /**
+         * 4. Masuk ke laman "Rayakan" & mulai hitung mundur tiup lilin 3..2..1..
+         *    (Confetti dihilangkan di awal, hanya muncul setelah lilin ditiup)
+         */
+        function startCelebration() {
+            const modal = document.getElementById('celebrate-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Jalankan hitung mundur lilin
+            runCandleCountdown();
+        }
+
+        /**
+         * 5. Hitung mundur 3..2..1.. lalu padamkan lilin & tembakkan confetti
+         */
+        function runCandleCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            const flame = document.getElementById('candle-flame');
+            const smoke = document.getElementById('candle-smoke');
+            const countdownDisplay = document.getElementById('countdown-display');
+            const wishTitle = document.getElementById('wish-title');
+            const relightBtn = document.getElementById('relight-btn');
+
+            // Reset kondisi lilin menyala
+            flame.classList.remove('blown-out');
+            smoke.classList.remove('active');
+            relightBtn.classList.add('hidden');
+            wishTitle.textContent = "Make a wish & blow the candle! 🕯️";
+
+            let count = 3;
+            countdownDisplay.textContent = `${count}...`;
+
+            countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownDisplay.textContent = `${count}...`;
+                } else {
+                    clearInterval(countdownInterval);
+                    countdownDisplay.textContent = "Fuuuuh~ 💨✨";
+                    wishTitle.textContent = "Yeay! Happy 19th Birthday, Atia! 🎉";
+                    
+                    // Padamkan api lilin & munculkan asap
+                    flame.classList.add('blown-out');
+                    smoke.classList.add('active');
+                    
+                    // Tampilkan tombol tiup ulang & confetti tambahan
+                    relightBtn.classList.remove('hidden');
+                    launchCapyConfetti();
+                }
+            }, 1000);
+        }
+
+        /**
+         * 6. Keluar dari laman rayakan dan kembali ke halaman amplop pembuka awal
+         */
+        function finishCelebration() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (typingTimer) clearTimeout(typingTimer);
+            
+            // Hentikan & reset kotak musik saat kembali ke amplop
+            stopMusicBox();
+            noteStep = 0;
+            document.getElementById('music-status').textContent = 'Happy Birthday Melody (Klik Play)';
+            
+            // Tutup modal rayakan
+            const modal = document.getElementById('celebrate-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            // Sembunyikan kartu utama dan tombol rayakan
+            const cardScreen = document.getElementById('card-screen');
+            const celebrateBtnWrapper = document.getElementById('celebrate-btn-wrapper');
+            cardScreen.classList.add('opacity-0');
+            celebrateBtnWrapper.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+
+            // Turunkan kembali layar amplop ke posisi semula
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeTrigger = document.getElementById('envelope-trigger');
+            envelopeScreen.classList.remove('open-up');
+            
+            // Tutup kembali lipatan atas amplop setelah layar turun
+            setTimeout(() => {
+                envelopeTrigger.classList.remove('envelope-opened');
+                document.getElementById('typewriter-text').textContent = '';
+            }, 600);
+        }
+    </script>
+</body>
+</html>
